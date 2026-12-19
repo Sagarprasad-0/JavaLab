@@ -1,0 +1,28 @@
+server:
+  port: ${PORT:8080}
+  tomcat:
+    max-swallow-size: -1
+
+spring:
+  config:
+    import: optional:file:.env[.properties]
+  datasource:
+    url: jdbc:sqlite:${DB_PATH:./data/javalab.db}
+    driver-class-name: org.sqlite.JDBC
+    hikari:
+      maximum-pool-size: 1
+  jpa:
+    open-in-view: false
+    database-platform: org.hibernate.community.dialect.SQLiteDialect
+    hibernate:
+      ddl-auto: update
+  servlet:
+    multipart:
+      max-file-size: 10MB
+      max-request-size: 10MB
+
+javalab:
+  workspace-dir: ${WORKSPACE_DIR:./workspaces}
+  jwt-secret: ${JWT_SECRET:javalab-dev-secret-please-change-this-to-a-long-random-string}
+  exec-timeout-ms: ${EXEC_TIMEOUT_MS:15000}
+  exec-memory-mb: ${EXEC_MEMORY_MB:256}

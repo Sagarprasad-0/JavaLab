@@ -1,0 +1,9 @@
+node_modules
+.next
+dist
+target
+backend/data
+backend/workspaces
+backend/.env
+frontend/.env
+docker.env

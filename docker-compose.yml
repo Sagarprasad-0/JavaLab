@@ -1,0 +1,37 @@
+# JavaLab Studio — one command to run everything:  docker compose up --build
+# Optional AI config:  cp docker.env.example docker.env && docker compose --env-file docker.env up --build
+services:
+  backend:
+    build: ./backend
+    ports: ["8080:8080"]
+    environment:
+      JWT_SECRET: ${JWT_SECRET:-change-me-in-production-please-use-a-long-random-string}
+      CORS_ORIGINS: http://localhost:5173
+      AI_BASE_URL: ${AI_BASE_URL:-https://generativelanguage.googleapis.com/v1beta/openai/}
+      AI_API_KEY: ${AI_API_KEY:-AQ.Ab8RN6Ln3Sp17CBjxNOG2ZRb9HxR43d6CI0HzS-rxTJnyP6d9w}
+      AI_MODEL: ${AI_MODEL:-gemini-3.5-flash-lite}
+      EXEC_TIMEOUT_MS: ${EXEC_TIMEOUT_MS:-15000}
+      EXEC_MEMORY_MB: ${EXEC_MEMORY_MB:-256}
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    volumes:
+      - javalab-data:/data
+    restart: unless-stopped
+
+  collab-server:
+    build: ./collab-server
+    ports: ["1234:1234"]
+    restart: unless-stopped
+
+  frontend:
+    build:
+      context: ./frontend
+      args:
+        VITE_API_URL: http://localhost:8080
+        VITE_COLLAB_URL: ws://localhost:1234
+    ports: ["5173:80"]
+    depends_on: [backend, collab-server]
+    restart: unless-stopped
+
+volumes:
+  javalab-data:

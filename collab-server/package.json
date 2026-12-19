@@ -1,0 +1,15 @@
+{
+  "name": "javalab-collab-server",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Yjs real-time sync server for JavaLab Studio",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "ws": "^8.23.3",
+    "y-websocket": "^2.1.0",
+    "yjs": "^13.6.33"
+  }
+}
